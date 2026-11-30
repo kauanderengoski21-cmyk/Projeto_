@@ -8,12 +8,12 @@ KAUAN C. , YURI
 
 ## O QUE ELE FAZ
 
-E uma empresa que trabalha fazendo alguns serviços para pessoas.
+E uma empresa que trabalha fazendo alguns serviços para pessoas como entregas com mais segurança.
 
 ## ORGANIZAÇAO DE PASTA
 
 
 ### COMO EXECUTAR
 ``` bash
- COMANDO
+ npm run dev 
 ````
