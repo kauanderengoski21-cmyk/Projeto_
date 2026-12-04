@@ -2,17 +2,26 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "./App.css";
 import Cadastro from "./pages/public/login/Cadastro";
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import Login from "./pages/public/login/Login";
 import Principal from "./pages/private/principal/Principal";
 import Seguranca from "./components/menu/Seguranca";
+import Usuario from "./pages/public/login/Usuario";
 
 
 function App() {
   return (
     <>
       <Routes>
-        <Route path="/" element={<Login />} />
+        <Route
+          path="/"
+          element={
+            <Navigate
+              to={localStorage.getItem("token") ? "/principal" : "/login"}
+              replace
+            />
+          }
+        />
 
         <Route
           path="/principal"
@@ -32,18 +41,27 @@ function App() {
           }
         />
 
-       
-              <Route
-          path="/login"
+        <Route
+          path="/usuario"
           element={
             <Seguranca>
-              <Login />
+              <Usuario />
             </Seguranca>
           }
         />
 
+        <Route
+          path="/login"
+          element={
+            localStorage.getItem("token") ? (
+              <Navigate to="/" replace />
+            ) : (
+              <Login />
+            )
+          }
+        />
 
-
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
 
       <ToastContainer

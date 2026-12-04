@@ -12,31 +12,30 @@ function Login() {
 
   async function fazerLogin() {
     if (validarDados({ email, password })) {
-      toast.success("Login realizado com sucesso!");
-      console.log("Email:", email);
-      
-
       try {
-
         const parametrosParaEnviarBackend = {
-            codigo: 0,
-            idade: 19,
-            nome: "Kauan",
-            email: email,
-            senha: password,
-
-          }
+          codigo: 0,
+          idade: 19,
+          nome: "Kauan",
+          email,
+          senha: password,
+        };
 
         const respostaDoServidor: loginInterface = await Service.POST(
           "autenticacao/login",
           parametrosParaEnviarBackend
         );
-        navigate("/principal");
         localStorage.setItem("token", respostaDoServidor.token);
-
-        console.log(respostaDoServidor);
+        localStorage.setItem("email", email);
+        localStorage.setItem("codigo", String(respostaDoServidor.codigo));
+        toast.success("Login realizado com sucesso!");
+        navigate("/");
       } catch (erro) {
-        console.log(erro);
+        toast.error(
+          erro instanceof Error
+            ? `Não foi possível fazer login: ${erro.message}`
+            : "Não foi possível fazer login. Tente novamente."
+        );
       }
     }
   }

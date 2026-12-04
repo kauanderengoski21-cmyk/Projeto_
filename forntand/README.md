@@ -1,5 +1,11 @@
 # React + TypeScript + Vite
 
+## API
+
+Configure `VITE_API_URL` with the backend base URL when the API is hosted on a
+different origin. In development, the frontend defaults to
+`http://localhost:3000`; in production, it defaults to the current site's origin.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

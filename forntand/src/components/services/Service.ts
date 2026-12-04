@@ -5,15 +5,23 @@
 //      Service.PATCH("api/users/42", { nome: "Ana Lima" })
 //      Service.DELETE("api/users/42")
 
-const BASE_URL = "http://localhost:3000"
+const configuredBaseUrl = import.meta.env.VITE_API_URL?.trim()
+const BASE_URL = (
+  configuredBaseUrl ||
+  (import.meta.env.DEV ? "http://localhost:3000" : window.location.origin)
+).replace(/\/+$/, "")
 
 // Cabeçalhos padrão enviados em toda requisição
-function defaultHeaders(): HeadersInit {
+function defaultHeaders(hasJsonBody = true): HeadersInit {
   const token = localStorage.getItem("token")
   return {
-    "Content-Type": "application/json",
+    ...(hasJsonBody ? { "Content-Type": "application/json" } : {}),
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
   }
+}
+
+function apiUrl(path: string): string {
+  return `${BASE_URL}/${path.replace(/^\/+/, "")}`
 }
 
 // Trata a resposta: lança erro se status >= 400
@@ -40,10 +48,10 @@ export const Service = {
     path: string,
     params?: Record<string, unknown>
   ): Promise<TResponse> {
-    const url = `${BASE_URL}/${path}${toQueryString(params)}`
+    const url = `${apiUrl(path)}${toQueryString(params)}`
     const res = await fetch(url, {
       method: "GET",
-      headers: defaultHeaders(),
+      headers: defaultHeaders(false),
     })
     return handleResponse<TResponse>(res)
   },
@@ -53,7 +61,7 @@ export const Service = {
     path: string,
     body?: TBody
   ): Promise<TResponse> {
-    const res = await fetch(`${BASE_URL}/${path}`, {
+    const res = await fetch(apiUrl(path), {
       method: "POST",
       headers: defaultHeaders(),
       body: body ? JSON.stringify(body) : undefined,
@@ -66,7 +74,7 @@ export const Service = {
     path: string,
     body?: TBody
   ): Promise<TResponse> {
-    const res = await fetch(`${BASE_URL}/${path}`, {
+    const res = await fetch(apiUrl(path), {
       method: "PUT",
       headers: defaultHeaders(),
       body: body ? JSON.stringify(body) : undefined,
@@ -79,7 +87,7 @@ export const Service = {
     path: string,
     body?: Partial<TBody>
   ): Promise<TResponse> {
-    const res = await fetch(`${BASE_URL}/${path}`, {
+    const res = await fetch(apiUrl(path), {
       method: "PATCH",
       headers: defaultHeaders(),
       body: body ? JSON.stringify(body) : undefined,	
@@ -89,9 +97,9 @@ export const Service = {
 
   // DELETE — sem corpo, só a URL com o id
   async DELETE<TResponse = void>(path: string): Promise<TResponse> {
-    const res = await fetch(`${BASE_URL}/${path}`, {
+    const res = await fetch(apiUrl(path), {
       method: "DELETE",
-      headers: defaultHeaders(),
+      headers: defaultHeaders(false),
     })
     return handleResponse<TResponse>(res)
   },
