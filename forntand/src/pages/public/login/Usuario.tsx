@@ -1,16 +1,17 @@
 import { Link, useNavigate } from "react-router-dom";
 import style from "./Usuario.module.css";
-import { useAuth } from "../../context/AuthContext";
 
 function Usuario() {
   const navigate = useNavigate();
-  const { token, logout } = useAuth();
   const email = localStorage.getItem("email");
   const codigo = localStorage.getItem("codigo");
-  const sessaoAtiva = Boolean(token);
+  const sessaoAtiva = Boolean(localStorage.getItem("token"));
 
   function sairDaConta() {
-    logout(navigate);
+    localStorage.removeItem("token");
+    localStorage.removeItem("email");
+    localStorage.removeItem("codigo");
+    navigate("/login", { replace: true });
   }
 
   return (
