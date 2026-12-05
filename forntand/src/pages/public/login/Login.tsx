@@ -19,7 +19,7 @@ function Login() {
         };
 
         const respostaDoServidor: loginInterface = await Service.POST(
-          "autenticacao/login",
+          "login/login",
           parametrosParaEnviarBackend
         );
         localStorage.setItem("token", respostaDoServidor.token);

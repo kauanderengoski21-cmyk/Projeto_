@@ -9,19 +9,21 @@ function Cadastro() {
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [cnpj, setCnpj] = useState("");
+  const [nome, setNome] = useState("");
   const [mostrarInformacoes, setMostrarInformacoes] = useState(false);
   const [cadastrando, setCadastrando] = useState(false);
 
   async function exibirDados() {
-    if (!validarDados({ email, senha, cnpj })) return;
+    if (!validarDados({ email, senha, cnpj, nome })) return;
 
     setCadastrando(true);
     try {
-      await Service.POST("cadastro", { email, senha, cnpj });
+      await Service.POST("login/cadastro", { email, senha, cnpj, nome });
       toast.success("Cadastro realizado com sucesso!");
       setEmail("");
       setSenha("");
       setCnpj("");
+      setNome("");
       setTimeout(() => navigate("/login"), 2000);
     } catch (erro) {
       toast.error(
@@ -38,12 +40,14 @@ function Cadastro() {
     email,
     senha,
     cnpj,
+    nome,
   }: {
     email: string;
     senha: string;
     cnpj: string;
+    nome: string;
   }) {
-    if (!email.trim() || !senha.trim() || !cnpj.trim()) {
+    if (!email.trim() || !senha.trim() || !cnpj.trim() || !nome.trim()) {
       toast.error("Por favor, preencha todos os campos!");
       return false;
     }
@@ -100,6 +104,16 @@ function Cadastro() {
           placeholder="Digite o cnpj"
           value={cnpj}
           onChange={(e) => setCnpj(e.target.value)}
+          required
+        />
+
+        <label htmlFor="nome">Nome</label>
+        <input
+          id="nome"
+          type="text"
+          placeholder="Digite seu nome"
+          value={nome}
+          onChange={(e) => setNome(e.target.value)}
           required
         />
 
