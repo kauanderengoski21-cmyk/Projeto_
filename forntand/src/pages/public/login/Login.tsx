@@ -26,7 +26,7 @@ function Login() {
         localStorage.setItem("email", email);
         localStorage.setItem("codigo", String(respostaDoServidor.codigo));
         toast.success("Login realizado com sucesso!");
-        navigate("/");
+        navigate("/principal", { replace: true });
       } catch (erro) {
         toast.error(
           erro instanceof Error
