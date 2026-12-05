@@ -2,6 +2,7 @@ import { useState } from "react";
 import style from "./Cadastro.module.css";
 import { toast } from "react-toastify";
 import { useNavigate, Link } from "react-router-dom";
+import { Service } from "../../../components/services/Service";
 
 function Cadastro() {
   const navigate = useNavigate();
@@ -9,17 +10,27 @@ function Cadastro() {
   const [senha, setSenha] = useState("");
   const [cnpj, setCnpj] = useState("");
   const [mostrarInformacoes, setMostrarInformacoes] = useState(false);
+  const [cadastrando, setCadastrando] = useState(false);
 
-  function exibirDados() {
-    if (validarDados({ email, senha, cnpj })) {
+  async function exibirDados() {
+    if (!validarDados({ email, senha, cnpj })) return;
+
+    setCadastrando(true);
+    try {
+      await Service.POST("cadastro", { email, senha, cnpj });
       toast.success("Cadastro realizado com sucesso!");
-      console.log("Email:", email);
-      console.log("Senha:", senha);
-      console.log("CNPJ:", cnpj);
       setEmail("");
       setSenha("");
       setCnpj("");
       setTimeout(() => navigate("/login"), 2000);
+    } catch (erro) {
+      toast.error(
+        erro instanceof Error
+          ? `Erro ao cadastrar: ${erro.message}`
+          : "Erro ao cadastrar. Tente novamente."
+      );
+    } finally {
+      setCadastrando(false);
     }
   }
 
@@ -92,7 +103,9 @@ function Cadastro() {
           required
         />
 
-        <button onClick={exibirDados}>Cadastrar</button>
+        <button onClick={exibirDados} disabled={cadastrando}>
+          {cadastrando ? "Cadastrando..." : "Cadastrar"}
+        </button>
 
         <div
           className={style.requisitosCadastro}

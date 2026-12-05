@@ -14,9 +14,6 @@ function Login() {
     if (validarDados({ email, password })) {
       try {
         const parametrosParaEnviarBackend = {
-          codigo: 0,
-          idade: 19,
-          nome: "Kauan",
           email,
           senha: password,
         };
