@@ -83,6 +83,45 @@
   text-decoration: underline;
 }
 
+.quadrado .linkInformacoes {
+  padding: 0;
+  margin: 0;
+  background: none;
+  color: #007bff;
+  border: none;
+  font-size: 13px;
+  font-weight: normal;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.quadrado .linkInformacoes:hover {
+  background: none;
+  color: #0056b3;
+  text-decoration: underline;
+}
+
+.requisitosCadastro {
+  margin-top: 16px;
+  padding: 14px;
+  background-color: #252525;
+  border: 1px solid #333;
+  border-radius: 6px;
+  color: #ccc;
+}
+
+.requisitosCadastro h2 {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.requisitosCadastro ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
 .captchaBadge {
   position: fixed;
   bottom: 20px;

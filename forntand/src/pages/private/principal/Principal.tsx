@@ -1,22 +1,39 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import styles from "./Principal.module.css";
 import type { Caminhoes } from "../../../interfaces/Caminhoes";
 import { Service } from "../../../components/services/Service";
 
 function Principal() {
   const [veiculos, setVeiculos] = useState<Caminhoes[]>([]);
+  const [veiculosAtivos, setVeiculosAtivos] = useState<Caminhoes[]>([]);
   const [pesquisa, setPesquisa] = useState("");
   const [mostrarAviso, setMostrarAviso] = useState(false);
+  const [placaSelecionada, setPlacaSelecionada] = useState("");
+  const [buscaRealizada, setBuscaRealizada] = useState(false);
+  const [buscando, setBuscando] = useState(false);
+  const [erroBusca, setErroBusca] = useState("");
 
   async function buscarCaminhoes() {
+    setBuscando(true);
+    setErroBusca("");
+    setPlacaSelecionada("");
+    setMostrarAviso(false);
+
     try {
-      const respostaBackend: Caminhoes[] = await Service.GET(
+      const respostaBackend = await Service.GET<Caminhoes[]>(
         "ordem-servico/buscarCaminhoes",
-        { pesquisa }
+        { pesquisa: pesquisa.trim() }
       );
+
       setVeiculos(respostaBackend);
+      setVeiculosAtivos(respostaBackend);
     } catch (error) {
-      console.log(error);
+      console.error("Erro ao buscar caminhões:", error);
+      setErroBusca("Não foi possível buscar os caminhões. Tente novamente.");
+    } finally {
+      setBuscaRealizada(true);
+      setBuscando(false);
     }
   }
 
@@ -30,6 +47,13 @@ function Principal() {
     if (produtos > 0) {
       setProdutos((p) => p - 1);
       setEntregas((e) => e + 1);
+      setVeiculosAtivos((items) =>
+        items.filter((item) => item.tx_placa !== placaSelecionada)
+      );
+      setVeiculos((items) =>
+        items.filter((item) => item.tx_placa !== placaSelecionada)
+      );
+      setPlacaSelecionada("");
       setMostrarAviso(false);
     }
   };
@@ -50,58 +74,104 @@ function Principal() {
               {aba.charAt(0).toUpperCase() + aba.slice(1)}
             </button>
           ))}
+          <Link className={styles.botaoConta} to="/usuario">
+            Minha conta
+          </Link>
         </div>
       </nav>
 
       <main className={styles.conteudoPrincipal}>
-        <div className={styles.cartaoPainel}>
+        <div className={`${styles.cartaoPainel} ${abaAtiva === "inicio" ? styles.cartaoInicio : ""}`}>
           {abaAtiva === "inicio" && (
-            <section>
-              <h1 className={styles.tituloSecao}>Sobre o Sistema</h1>
+            <section className={styles.visaoGeral}>
+              <header className={styles.introducaoInicio}>
+                <p className={styles.rotuloPainel}>Central de operações</p>
+                <h1>Segurança e controle em cada operação</h1>
+                <p className={styles.subtituloSecao}>
+                  Uma plataforma para acompanhar o transporte de cargas com
+                  organização, monitoramento e atenção à segurança.
+                </p>
+              </header>
 
-              <p className={styles.subtituloSecao}>
-                Plataforma de monitoramento, segurança e rastreio de cargas.
-              </p>
+              <div className={styles.cartoesInformativos}>
+                <article className={styles.cartaoInformativo}>
+                  <span className={styles.numeroInformativo}>01</span>
+                  <div>
+                    <h2>Funcionamento</h2>
+                    <p>
+                      Gerencie o transporte de mercadorias de alto valor com
+                      controle operacional e acompanhamento contínuo.
+                    </p>
+                  </div>
+                </article>
 
-              <hr className={styles.divisor} />
+                <article className={styles.cartaoInformativo}>
+                  <span className={styles.numeroInformativo}>02</span>
+                  <div>
+                    <h2>Segurança e confiabilidade</h2>
+                    <p>
+                      Mantenha o foco na proteção das cargas e na resposta
+                      rápida diante de eventos críticos.
+                    </p>
+                  </div>
+                </article>
+              </div>
 
-              {[
-                {
-                  titulo: "Funcionamento",
-                  texto:
-                    "O sistema gerencia o transporte de mercadorias de alto valor em tempo real, com controle operacional e acompanhamento contínuo.",
-                },
-                {
-                  titulo: "Segurança e Confiabilidade",
-                  texto:
-                    "A estrutura foi desenvolvida para garantir monitoramento, proteção das cargas e resposta rápida a eventos críticos.",
-                },
-              ].map((item) => (
-                <div key={item.titulo} className={styles.blocoTexto}>
-                  <h3>{item.titulo}</h3>
-                  <p>{item.texto}</p>
-                </div>
-              ))}
+              <footer className={styles.rodapeInicio}>
+                <p>Consulte as operações e entregas em andamento.</p>
+                <button
+                  type="button"
+                  className={styles.botaoInicio}
+                  onClick={() => setAbaAtiva("entregas")}
+                >
+                  Acessar entregas
+                  <span aria-hidden="true">→</span>
+                </button>
+              </footer>
             </section>
           )}
 
           {abaAtiva === "entregas" && (
-            <section>
-              <h1 className={styles.tituloSecao}>Painel de Entregas</h1>
+            <section className={styles.painelEntregas}>
+              <header className={styles.cabecalhoEntregas}>
+                <div>
+                  <p className={styles.rotuloPainel}>Operações</p>
+                  <h1 className={styles.tituloEntregas}>Painel de Entregas</h1>
+                </div>
+                <span className={styles.indicadorSistema}>Sistema ativo</span>
+              </header>
 
-              <input
-                type="text"
-                placeholder="Buscar caminhões..."
-                className={styles.inputPesquisa}
-                onChange={(e) => setPesquisa(e.target.value)}
-              />
-              <button type="button" className={styles.botaoAcao} onClick={buscarCaminhoes}>
-                Buscar
-              </button>
+              <form
+                className={styles.areaPesquisa}
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  buscarCaminhoes();
+                }}
+              >
+                <label className={styles.pesquisaCampo}>
+                  <span>Localizar caminhão</span>
+                  <input
+                    type="search"
+                    placeholder="Digite a placa ou descrição"
+                    className={styles.inputPesquisa}
+                    value={pesquisa}
+                    onChange={(e) => setPesquisa(e.target.value)}
+                  />
+                </label>
+                <button type="submit" className={styles.botaoBuscar} disabled={buscando}>
+                  {buscando ? "Buscando..." : "Buscar"}
+                </button>
+              </form>
+
+              {erroBusca && (
+                <p className={styles.estadoLista} role="status">
+                  {erroBusca}
+                </p>
+              )}
 
               <div className={styles.gridStatus}>
                 <div className={styles.cardStatus}>
-                  <p>Em Transporte</p>
+                  <p>Em transporte</p>
                   <h2>{produtos}</h2>
                 </div>
 
@@ -112,8 +182,26 @@ function Principal() {
               </div>
 
               <div className={styles.listaItens}>
-                {veiculos?.map((caminhao) => (
-                  <div key={caminhao.tx_placa} className={styles.itemLista}>
+                <div className={styles.cabecalhoLista}>
+                  <h2>Caminhões encontrados</h2>
+                  {veiculos.length > 0 && (
+                    <span>{veiculos.length} {veiculos.length === 1 ? "resultado" : "resultados"}</span>
+                  )}
+                </div>
+
+                {veiculos.map((caminhao) => (
+                  <button
+                    type="button"
+                    key={caminhao.tx_placa}
+                    className={`${styles.itemLista} ${
+                      placaSelecionada === caminhao.tx_placa ? styles.itemSelecionado : ""
+                    }`}
+                    onClick={() => {
+                      setPlacaSelecionada(caminhao.tx_placa);
+                      setMostrarAviso(false);
+                    }}
+                    aria-pressed={placaSelecionada === caminhao.tx_placa}
+                  >
                     <div className={styles.infoLista}>
                       <span className={styles.nomeItem}>{caminhao.tx_descricao}</span>
 
@@ -123,33 +211,43 @@ function Principal() {
                     </div>
 
                     <span className={styles.badgeStatus}>Em rota</span>
-                  </div>
+                  </button>
                 ))}
+
+                {!buscaRealizada && veiculos.length === 0 && (
+                  <p className={styles.estadoLista}>Faça uma busca para localizar os veículos em operação.</p>
+                )}
+
+                {buscaRealizada && veiculos.length === 0 && (
+                  <p className={styles.estadoLista}>Nenhum caminhão encontrado para esta pesquisa.</p>
+                )}
               </div>
 
-              <button
-                type="button"
-                className={styles.botaoAcao}
-                onClick={() => setMostrarAviso(true)}
-              >
-                Confirmar conclusão da entrega
-              </button>
+              <div className={styles.areaConclusao}>
+                <button
+                  type="button"
+                  className={styles.botaoAcao}
+                  disabled={!placaSelecionada}
+                  onClick={() => setMostrarAviso(true)}
+                >
+                  Confirmar conclusão da entrega
+                </button>
+              </div>
 
               {mostrarAviso && (
                 <div className={styles.aviso}>
-                  <p>Confirma a conclusão desta entrega?</p>
-
-                  <button type="button" className={styles.botaoSim} onClick={finalizarEntrega}>
-                    Sim
-                  </button>
-
-                  <button
-                    type="button"
-                    className={styles.botaoNao}
-                    onClick={() => setMostrarAviso(false)}
-                  >
-                    Não
-                  </button>
+                  <div>
+                    <strong>Concluir entrega</strong>
+                    <p>Confirma a conclusão do caminhão {placaSelecionada}?</p>
+                  </div>
+                  <div className={styles.acoesAviso}>
+                    <button type="button" className={styles.botaoNao} onClick={() => setMostrarAviso(false)}>
+                      Cancelar
+                    </button>
+                    <button type="button" className={styles.botaoSim} onClick={finalizarEntrega}>
+                      Confirmar
+                    </button>
+                  </div>
                 </div>
               )}
 

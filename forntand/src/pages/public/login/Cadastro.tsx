@@ -8,6 +8,7 @@ function Cadastro() {
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [cnpj, setCnpj] = useState("");
+  const [mostrarInformacoes, setMostrarInformacoes] = useState(false);
 
   function exibirDados() {
     if (validarDados({ email, senha, cnpj })) {
@@ -93,8 +94,30 @@ function Cadastro() {
 
         <button onClick={exibirDados}>Cadastrar</button>
 
+        <div
+          className={style.requisitosCadastro}
+          id="requisitos-cadastro"
+          hidden={!mostrarInformacoes}
+        >
+          <h2>O que você precisa para se cadastrar</h2>
+          <ul>
+            <li>Preencher todos os campos.</li>
+            <li>Informar um e-mail válido.</li>
+            <li>Criar uma senha com pelo menos 8 caracteres.</li>
+            <li>Informar um CNPJ com 14 dígitos.</li>
+          </ul>
+        </div>
+
         <div className={style.linksRodape}>
-          <a href="#">mais informações</a>
+          <button
+            type="button"
+            className={style.linkInformacoes}
+            aria-expanded={mostrarInformacoes}
+            aria-controls="requisitos-cadastro"
+            onClick={() => setMostrarInformacoes((mostrar) => !mostrar)}
+          >
+            {mostrarInformacoes ? "Ocultar informações" : "Mais informações"}
+          </button>
           <Link to="/login">voltar para o login</Link>
         </div>
       </div>

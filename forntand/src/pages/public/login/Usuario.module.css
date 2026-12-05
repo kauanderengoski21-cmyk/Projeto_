@@ -1,11 +1,57 @@
 .container {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #0a0a0a;
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  color: #fff;
+}
+
+.barraNavegacao {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #121212;
+  border-bottom: 1px solid #262626;
+  padding: 15px 30px;
+}
+
+.logo {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.menuAbas {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.botaoInicio {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.botaoInicio {
+  border: 1px solid transparent;
+  color: #a3a3a3;
+  text-decoration: none;
+}
+
+.botaoInicio:hover {
+  color: #fff;
+  background-color: #1a1a1a;
+}
+
+.conteudoPrincipal {
+  flex: 1;
   padding: 40px 20px;
   display: grid;
   place-items: center;
-  box-sizing: border-box;
-  background-color: #121212;
-  color: #fff;
 }
 
 .cartao {
@@ -102,11 +148,6 @@
   cursor: pointer;
 }
 
-.botaoSecundario {
-  background-color: #252525;
-  color: #fff;
-}
-
 .botaoSair {
   background-color: #007bff;
   color: #fff;
@@ -117,6 +158,23 @@
 }
 
 @media (max-width: 420px) {
+  .barraNavegacao {
+    padding: 15px 20px;
+  }
+
+  .logo {
+    font-size: 14px;
+  }
+
+  .menuAbas {
+    gap: 4px;
+  }
+
+  .botaoInicio {
+    padding: 8px;
+    font-size: 12px;
+  }
+
   .cartao {
     padding: 28px 22px;
   }

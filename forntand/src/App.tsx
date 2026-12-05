@@ -23,23 +23,9 @@ function App() {
           }
         />
 
-        <Route
-          path="/principal"
-          element={
-            <Seguranca>
-              <Principal />
-            </Seguranca>
-          }
-        />
+        <Route path="/principal" element={<Principal />} />
 
-        <Route
-          path="/cadastro"
-          element={
-            <Seguranca>
-              <Cadastro />
-            </Seguranca>
-          }
-        />
+        <Route path="/cadastro" element={<Cadastro />} />
 
         <Route
           path="/usuario"

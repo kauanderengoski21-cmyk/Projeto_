@@ -97,10 +97,12 @@ function Login() {
           Acessar
         </button>
 
+        <p className={style.recuperacaoSenha}>
+          Não é possível redefinir a senha por esta tela. Entre em contato com
+          o administrador do sistema para recuperar o acesso.
+        </p>
+
         <div className={style.linksRodape}>
-          <a className={style.linkacc} href="https://earth3dmap.com/">
-            Esqueceu sua senha?
-          </a>
           <Link to="/cadastro">Cadastre-se</Link>
         </div>
       </div>
