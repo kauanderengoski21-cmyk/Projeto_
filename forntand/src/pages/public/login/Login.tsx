@@ -4,9 +4,11 @@ import { useNavigate, Link } from "react-router-dom";
 import { toast } from "react-toastify";
 import { Service } from "../../../components/services/Service";
 import type { loginInterface } from "../../../interfaces/Login";
+import { useAuth } from "../../../context/AuthContext";
 
 function Login() {
   const navigate = useNavigate();
+  const { login } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
@@ -22,9 +24,7 @@ function Login() {
           "login/login",
           parametrosParaEnviarBackend
         );
-        localStorage.setItem("token", respostaDoServidor.token);
-        localStorage.setItem("email", email);
-        localStorage.setItem("codigo", String(respostaDoServidor.codigo));
+        login(respostaDoServidor.token, email, respostaDoServidor.codigo);
         toast.success("Login realizado com sucesso!");
         navigate("/principal", { replace: true });
       } catch (erro) {
