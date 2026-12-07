@@ -1,11 +1,9 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
 import styles from "./Principal.module.css";
 import type { Caminhoes } from "../../../interfaces/Caminhoes";
 import { Service } from "../../../components/services/Service";
 
 function Principal() {
-  const navigate = useNavigate();
   const [veiculos, setVeiculos] = useState<Caminhoes[]>([]);
   const [veiculosAtivos, setVeiculosAtivos] = useState<Caminhoes[]>([]);
   const [pesquisa, setPesquisa] = useState("");
@@ -59,13 +57,6 @@ function Principal() {
     }
   };
 
-  function sairDaConta() {
-    sessionStorage.removeItem("token");
-    sessionStorage.removeItem("email");
-    sessionStorage.removeItem("codigo");
-    navigate("/login", { replace: true });
-  }
-
   return (
     <div className={styles.container}>
       <nav className={styles.barraNavegacao}>
@@ -82,16 +73,6 @@ function Principal() {
               {aba.charAt(0).toUpperCase() + aba.slice(1)}
             </button>
           ))}
-          <Link className={styles.botaoConta} to="/usuario">
-            Minha conta
-          </Link>
-          <button
-            type="button"
-            className={styles.botaoConta}
-            onClick={sairDaConta}
-          >
-            Sair
-          </button>
         </div>
       </nav>
 
