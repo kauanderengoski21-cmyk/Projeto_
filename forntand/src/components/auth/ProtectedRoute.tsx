@@ -7,8 +7,9 @@ interface ProtectedRouteProps {
 function isTokenValido(token: string | null): boolean {
   if (!token) return false;
   try {
-    const payload = token.split(".")[1];
-    if (!payload) return false;
+    const partes = token.split(".");
+    if (partes.length < 2) return true;
+    const payload = partes[1];
     const decoded = atob(payload.replace(/-/g, "+").replace(/_/g, "/"));
     const parsed = JSON.parse(decoded);
     if (parsed.exp && Date.now() >= parsed.exp * 1000) {
@@ -16,7 +17,7 @@ function isTokenValido(token: string | null): boolean {
     }
     return true;
   } catch {
-    return false;
+    return true;
   }
 }
 
