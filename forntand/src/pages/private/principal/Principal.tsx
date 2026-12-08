@@ -6,7 +6,6 @@ import { Service } from "../../../components/services/Service";
 
 function Principal() {
   const [veiculos, setVeiculos] = useState<Caminhoes[]>([]);
-  const [veiculosAtivos, setVeiculosAtivos] = useState<Caminhoes[]>([]);
   const [pesquisa, setPesquisa] = useState("");
   const [mostrarAviso, setMostrarAviso] = useState(false);
   const [placaSelecionada, setPlacaSelecionada] = useState("");
@@ -27,7 +26,6 @@ function Principal() {
       );
 
       setVeiculos(respostaBackend);
-      setVeiculosAtivos(respostaBackend);
     } catch (error) {
       console.error("Erro ao buscar caminhões:", error);
       setErroBusca("Não foi possível buscar os caminhões. Tente novamente.");
@@ -47,9 +45,6 @@ function Principal() {
     if (produtos > 0) {
       setProdutos((p) => p - 1);
       setEntregas((e) => e + 1);
-      setVeiculosAtivos((items) =>
-        items.filter((item) => item.tx_placa !== placaSelecionada)
-      );
       setVeiculos((items) =>
         items.filter((item) => item.tx_placa !== placaSelecionada)
       );
