@@ -5,7 +5,7 @@ const BASE_URL = (
 ).replace(/\/+$/, "")
 
 function defaultHeaders(hasJsonBody = true): HeadersInit {
-  const token = localStorage.getItem("token")
+  const token = sessionStorage.getItem("token")
   return {
     ...(hasJsonBody ? { "Content-Type": "application/json" } : {}),
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
@@ -31,9 +31,19 @@ function apiUrl(path: string): string {
   return `${BASE_URL}/${path.replace(/^\/+/, "")}`
 }
 
+function limparSessao() {
+  sessionStorage.removeItem("token");
+  sessionStorage.removeItem("email");
+  sessionStorage.removeItem("codigo");
+}
+
 async function handleResponse<T>(res: Response): Promise<T> {
   if (!res.ok) {
     const message = await res.text().catch(() => `HTTP ${res.status}`)
+    if (res.status === 401) {
+      limparSessao();
+      window.location.href = "/login";
+    }
     throw new Error(message || `HTTP ${res.status}`)
   }
   if (res.status === 204) return undefined as T

@@ -3,14 +3,14 @@ import style from "./Usuario.module.css";
 
 function Usuario() {
   const navigate = useNavigate();
-  const email = localStorage.getItem("email");
-  const codigo = localStorage.getItem("codigo");
-  const sessaoAtiva = Boolean(localStorage.getItem("token"));
+  const email = sessionStorage.getItem("email");
+  const codigo = sessionStorage.getItem("codigo");
+  const sessaoAtiva = Boolean(sessionStorage.getItem("token"));
 
   function sairDaConta() {
-    localStorage.removeItem("token");
-    localStorage.removeItem("email");
-    localStorage.removeItem("codigo");
+    sessionStorage.removeItem("token");
+    sessionStorage.removeItem("email");
+    sessionStorage.removeItem("codigo");
     navigate("/login", { replace: true });
   }
 
