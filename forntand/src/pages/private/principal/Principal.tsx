@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import styles from "./Principal.module.css";
 import type { Caminhoes } from "../../../interfaces/Caminhoes";
 import { Service } from "../../../components/services/Service";
@@ -74,9 +73,6 @@ function Principal() {
               {aba.charAt(0).toUpperCase() + aba.slice(1)}
             </button>
           ))}
-          <Link className={styles.botaoConta} to="/usuario">
-            Minha conta
-          </Link>
         </div>
       </nav>
 
