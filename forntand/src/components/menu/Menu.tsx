@@ -6,11 +6,7 @@ interface MenuInstrucao {
 }
 
 const menuInstrucao: MenuInstrucao[] = [
-  { label: "Inicio", path: "/principal" },
-  { label: "Minha conta", path: "/usuario" },
-  { label: "Cadastro", path: "/cadastro" },
-  { label: "Login", path: "/login" },
-];
+];  
 
 const Menu: React.FC = () => {
   return (
