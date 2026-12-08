@@ -306,7 +306,6 @@
   color: #ffffff;
   padding: 13px 14px;
   text-align: left;
-  cursor: pointer;
   font-family: inherit;
 }
 
@@ -325,6 +324,110 @@
   display: flex;
   flex-direction: column;
   gap: 3px;
+}
+
+.selecaoVeiculo {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.acoesVeiculo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.botaoEditar {
+  border: 1px solid #464646;
+  border-radius: 8px;
+  background: #202020;
+  color: #ffffff;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.botaoEditar:hover {
+  border-color: #777777;
+  background: #292929;
+}
+
+.edicaoVeiculo {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 8px;
+}
+
+.edicaoVeiculo label {
+  grid-column: 1 / -1;
+  color: #bdbdbd;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.inputEdicao {
+  min-width: 0;
+  width: 100%;
+  border: 1px solid #555555;
+  border-radius: 8px;
+  background: #111111;
+  color: #ffffff;
+  padding: 10px 12px;
+  outline: none;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.inputEdicao:focus {
+  border-color: #ffffff;
+}
+
+.erroEdicao {
+  grid-column: 1 / -1;
+  color: #f87171;
+  font-size: 12px;
+}
+
+.acoesEdicao {
+  display: flex;
+  gap: 8px;
+}
+
+.botaoSalvarEdicao,
+.botaoCancelarEdicao {
+  min-height: 38px;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.botaoSalvarEdicao {
+  border: 1px solid #ffffff;
+  background: #ffffff;
+  color: #000000;
+}
+
+.botaoCancelarEdicao {
+  border: 1px solid #464646;
+  background: #202020;
+  color: #ffffff;
 }
 
 .nomeItem {
@@ -603,5 +706,22 @@
 
   .gridStatus {
     grid-template-columns: 1fr;
+  }
+
+  .itemLista {
+    align-items: flex-start;
+  }
+
+  .acoesVeiculo {
+    align-items: flex-end;
+  }
+
+  .edicaoVeiculo {
+    grid-template-columns: 1fr;
+  }
+
+  .acoesEdicao {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
   }
 }

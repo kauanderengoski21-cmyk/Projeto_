@@ -12,6 +12,64 @@ function Principal() {
   const [buscaRealizada, setBuscaRealizada] = useState(false);
   const [buscando, setBuscando] = useState(false);
   const [erroBusca, setErroBusca] = useState("");
+  const [placaEditando, setPlacaEditando] = useState("");
+  const [nomeEditado, setNomeEditado] = useState("");
+  const [erroEdicao, setErroEdicao] = useState("");
+
+  function lerNomesSalvos() {
+    try {
+      return JSON.parse(
+        localStorage.getItem("nomes-veiculos") || "{}"
+      ) as Record<string, string>;
+    } catch {
+      return {};
+    }
+  }
+
+  function aplicarNomesSalvos(caminhoes: Caminhoes[]) {
+    const nomesSalvos = lerNomesSalvos();
+
+    return caminhoes.map((caminhao) => ({
+      ...caminhao,
+      tx_descricao: nomesSalvos[caminhao.tx_placa] || caminhao.tx_descricao,
+    }));
+  }
+
+  function iniciarEdicao(caminhao: Caminhoes) {
+    setPlacaEditando(caminhao.tx_placa);
+    setNomeEditado(caminhao.tx_descricao);
+    setErroEdicao("");
+  }
+
+  function cancelarEdicao() {
+    setPlacaEditando("");
+    setNomeEditado("");
+    setErroEdicao("");
+  }
+
+  function salvarNome(caminhao: Caminhoes) {
+    const novoNome = nomeEditado.trim();
+
+    if (!novoNome) {
+      setErroEdicao("Digite um nome para o veículo.");
+      return;
+    }
+
+    setVeiculos((items) =>
+      items.map((item) =>
+        item.tx_placa === caminhao.tx_placa
+          ? { ...item, tx_descricao: novoNome }
+          : item
+      )
+    );
+
+    const nomesSalvos = lerNomesSalvos();
+    localStorage.setItem(
+      "nomes-veiculos",
+      JSON.stringify({ ...nomesSalvos, [caminhao.tx_placa]: novoNome })
+    );
+    cancelarEdicao();
+  }
 
   async function buscarCaminhoes() {
     setBuscando(true);
@@ -25,7 +83,7 @@ function Principal() {
         { pesquisa: pesquisa.trim() }
       );
 
-      setVeiculos(respostaBackend);
+      setVeiculos(aplicarNomesSalvos(respostaBackend));
     } catch (error) {
       console.error("Erro ao buscar caminhões:", error);
       setErroBusca("Não foi possível buscar os caminhões. Tente novamente.");
@@ -185,28 +243,80 @@ function Principal() {
                 </div>
 
                 {veiculos.map((caminhao) => (
-                  <button
-                    type="button"
+                  <div
                     key={caminhao.tx_placa}
                     className={`${styles.itemLista} ${
                       placaSelecionada === caminhao.tx_placa ? styles.itemSelecionado : ""
                     }`}
-                    onClick={() => {
-                      setPlacaSelecionada(caminhao.tx_placa);
-                      setMostrarAviso(false);
-                    }}
-                    aria-pressed={placaSelecionada === caminhao.tx_placa}
                   >
-                    <div className={styles.infoLista}>
-                      <span className={styles.nomeItem}>{caminhao.tx_descricao}</span>
+                    {placaEditando === caminhao.tx_placa ? (
+                      <form
+                        className={styles.edicaoVeiculo}
+                        onSubmit={(event) => {
+                          event.preventDefault();
+                          salvarNome(caminhao);
+                        }}
+                      >
+                        <label htmlFor={`nome-${caminhao.tx_placa}`}>
+                          Nome do veículo
+                        </label>
+                        <input
+                          id={`nome-${caminhao.tx_placa}`}
+                          className={styles.inputEdicao}
+                          value={nomeEditado}
+                          onChange={(event) => setNomeEditado(event.target.value)}
+                          autoFocus
+                        />
+                        {erroEdicao && (
+                          <span className={styles.erroEdicao} role="alert">
+                            {erroEdicao}
+                          </span>
+                        )}
+                        <div className={styles.acoesEdicao}>
+                          <button
+                            type="button"
+                            className={styles.botaoCancelarEdicao}
+                            onClick={cancelarEdicao}
+                          >
+                            Cancelar
+                          </button>
+                          <button type="submit" className={styles.botaoSalvarEdicao}>
+                            Salvar
+                          </button>
+                        </div>
+                      </form>
+                    ) : (
+                      <>
+                        <button
+                          type="button"
+                          className={styles.selecaoVeiculo}
+                          onClick={() => {
+                            setPlacaSelecionada(caminhao.tx_placa);
+                            setMostrarAviso(false);
+                          }}
+                          aria-pressed={placaSelecionada === caminhao.tx_placa}
+                        >
+                          <div className={styles.infoLista}>
+                            <span className={styles.nomeItem}>{caminhao.tx_descricao}</span>
+                            <span className={styles.detalheItem}>
+                              {caminhao.tx_placa}
+                            </span>
+                          </div>
+                        </button>
 
-                      <span className={styles.detalheItem}>
-                        {caminhao.tx_placa}
-                      </span>
-                    </div>
-
-                    <span className={styles.badgeStatus}>Em rota</span>
-                  </button>
+                        <div className={styles.acoesVeiculo}>
+                          <span className={styles.badgeStatus}>Em rota</span>
+                          <button
+                            type="button"
+                            className={styles.botaoEditar}
+                            onClick={() => iniciarEdicao(caminhao)}
+                          >
+                            Editar
+                          </button>
+                        </div>
+                      </>
+                    )}
+                  </div>
                 ))}
 
                 {!buscaRealizada && veiculos.length === 0 && (
