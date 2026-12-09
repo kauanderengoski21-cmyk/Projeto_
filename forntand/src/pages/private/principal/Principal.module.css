@@ -364,6 +364,23 @@
   background: #292929;
 }
 
+.botaoDeletar {
+  border: 1px solid #7f3030;
+  border-radius: 8px;
+  background: #2a1717;
+  color: #ffb4b4;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.botaoDeletar:hover {
+  border-color: #b94a4a;
+  background: #3a1c1c;
+}
+
 .edicaoVeiculo {
   width: 100%;
   display: grid;
@@ -475,6 +492,24 @@
   padding: 14px;
 }
 
+.avisoExclusao {
+  border-color: #713737;
+  border-left: 4px solid #d45b5b;
+  background: linear-gradient(110deg, #261717, #1a1a1a 72%);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+  padding: 16px;
+}
+
+.aviso.avisoExclusao strong {
+  color: #ffb4b4;
+  font-size: 15px;
+}
+
+.aviso.avisoExclusao p {
+  color: #d3b5b5;
+  line-height: 1.5;
+}
+
 .aviso strong {
   font-size: 14px;
 }
@@ -511,6 +546,27 @@
   border: 1px solid #3a3a3a;
   background: #1a1a1a;
   color: #ffffff;
+}
+
+.botaoDeletarConfirmar {
+  border: 1px solid #b94a4a;
+  background: #7f3030;
+  color: #ffffff;
+}
+
+.botaoDeletarConfirmar:hover {
+  border-color: #e06a6a;
+  background: #963b3b;
+}
+
+.avisoExclusao .botaoNao:hover {
+  border-color: #777777;
+  background: #292929;
+}
+
+.avisoExclusao button:focus-visible {
+  outline: 2px solid #ffb4b4;
+  outline-offset: 2px;
 }
 
 .divisor {

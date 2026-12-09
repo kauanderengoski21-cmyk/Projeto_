@@ -9,6 +9,7 @@ function Principal() {
   const [pesquisa, setPesquisa] = useState("");
   const [mostrarAviso, setMostrarAviso] = useState(false);
   const [placaSelecionada, setPlacaSelecionada] = useState("");
+  const [placaDeletando, setPlacaDeletando] = useState("");
   const [buscaRealizada, setBuscaRealizada] = useState(false);
   const [buscando, setBuscando] = useState(false);
   const [erroBusca, setErroBusca] = useState("");
@@ -71,10 +72,23 @@ function Principal() {
     cancelarEdicao();
   }
 
+  function confirmarExclusao() {
+    if (!placaDeletando) return;
+
+    setVeiculos((items) =>
+      items.filter((item) => item.tx_placa !== placaDeletando)
+    );
+    if (placaSelecionada === placaDeletando) {
+      setPlacaSelecionada("");
+    }
+    setPlacaDeletando("");
+  }
+
   async function buscarCaminhoes() {
     setBuscando(true);
     setErroBusca("");
     setPlacaSelecionada("");
+    setPlacaDeletando("");
     setMostrarAviso(false);
 
     try {
@@ -313,6 +327,13 @@ function Principal() {
                           >
                             Editar
                           </button>
+                          <button
+                            type="button"
+                            className={styles.botaoDeletar}
+                            onClick={() => setPlacaDeletando(caminhao.tx_placa)}
+                          >
+                            Deletar
+                          </button>
                         </div>
                       </>
                     )}
@@ -327,6 +348,31 @@ function Principal() {
                   <p className={styles.estadoLista}>Nenhum caminhão encontrado para esta pesquisa.</p>
                 )}
               </div>
+
+              {placaDeletando && (
+                <div className={`${styles.aviso} ${styles.avisoExclusao}`} role="alert">
+                  <div>
+                    <strong>Deletar caminhão</strong>
+                    <p>Tem certeza de que deseja excluir o caminhão {placaDeletando}?</p>
+                  </div>
+                  <div className={styles.acoesAviso}>
+                    <button
+                      type="button"
+                      className={styles.botaoNao}
+                      onClick={() => setPlacaDeletando("")}
+                    >
+                      Cancelar
+                    </button>
+                    <button
+                      type="button"
+                      className={styles.botaoDeletarConfirmar}
+                      onClick={confirmarExclusao}
+                    >
+                      Deletar
+                    </button>
+                  </div>
+                </div>
+              )}
 
               <div className={styles.areaConclusao}>
                 <button
