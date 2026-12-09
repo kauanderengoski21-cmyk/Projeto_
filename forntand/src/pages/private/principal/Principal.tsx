@@ -350,27 +350,42 @@ function Principal() {
               </div>
 
               {placaDeletando && (
-                <div className={`${styles.aviso} ${styles.avisoExclusao}`} role="alert">
-                  <div>
-                    <strong>Deletar caminhão</strong>
-                    <p>Tem certeza de que deseja excluir o caminhão {placaDeletando}?</p>
-                  </div>
-                  <div className={styles.acoesAviso}>
-                    <button
-                      type="button"
-                      className={styles.botaoNao}
-                      onClick={() => setPlacaDeletando("")}
-                    >
-                      Cancelar
-                    </button>
-                    <button
-                      type="button"
-                      className={styles.botaoDeletarConfirmar}
-                      onClick={confirmarExclusao}
-                    >
-                      Deletar
-                    </button>
-                  </div>
+                <div className={styles.overlayExclusao}>
+                  <section
+                    className={styles.avisoExclusao}
+                    role="alertdialog"
+                    aria-modal="true"
+                    aria-labelledby="titulo-confirmacao-exclusao"
+                    aria-describedby="descricao-confirmacao-exclusao"
+                  >
+                    <div className={styles.conteudoAvisoExclusao}>
+                      <span className={styles.iconeAvisoExclusao} aria-hidden="true">!</span>
+                      <div>
+                        <span className={styles.rotuloAvisoExclusao}>Confirmação necessária</span>
+                        <strong id="titulo-confirmacao-exclusao">Excluir caminhão?</strong>
+                      </div>
+                    </div>
+                    <p id="descricao-confirmacao-exclusao">
+                      Tem certeza de que deseja excluir o caminhão{" "}
+                      <strong>{placaDeletando}</strong> da lista atual?
+                    </p>
+                    <div className={styles.acoesAvisoExclusao}>
+                      <button
+                        type="button"
+                        className={styles.botaoNao}
+                        onClick={() => setPlacaDeletando("")}
+                      >
+                        Cancelar
+                      </button>
+                      <button
+                        type="button"
+                        className={styles.botaoDeletarConfirmar}
+                        onClick={confirmarExclusao}
+                      >
+                        Excluir caminhão
+                      </button>
+                    </div>
+                  </section>
                 </div>
               )}
 
