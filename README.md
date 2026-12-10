@@ -10,8 +10,11 @@ KAUAN C. , YURI
 
 E uma empresa que trabalha fazendo alguns serviços para pessoas como entregas com mais segurança.
 
-## ORGANIZAÇAO DE PASTA
-
+## BANCO DE DADOS
+```bash
+DB_NAME=escolta
+DB_USER=postgres
+````
 
 ### COMO EXECUTAR
 ``` bash
