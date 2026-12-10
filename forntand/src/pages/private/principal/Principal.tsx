@@ -17,6 +17,28 @@ function Principal() {
   const [nomeEditado, setNomeEditado] = useState("");
   const [erroEdicao, setErroEdicao] = useState("");
 
+  function lerChaveVeiculosDeletados() {
+    const email = sessionStorage.getItem("email") || "conta-atual";
+    return `veiculos-deletados:${email}`;
+  }
+
+  function lerVeiculosDeletados() {
+    try {
+      return JSON.parse(
+        sessionStorage.getItem(lerChaveVeiculosDeletados()) || "[]"
+      ) as string[];
+    } catch {
+      return [];
+    }
+  }
+
+  function aplicarVeiculosDeletados(caminhoes: Caminhoes[]) {
+    const placasDeletadas = lerVeiculosDeletados();
+    return caminhoes.filter(
+      (caminhao) => !placasDeletadas.includes(caminhao.tx_placa)
+    );
+  }
+
   function lerNomesSalvos() {
     try {
       return JSON.parse(
@@ -75,6 +97,14 @@ function Principal() {
   function confirmarExclusao() {
     if (!placaDeletando) return;
 
+    const placasDeletadas = lerVeiculosDeletados();
+    if (!placasDeletadas.includes(placaDeletando)) {
+      sessionStorage.setItem(
+        lerChaveVeiculosDeletados(),
+        JSON.stringify([...placasDeletadas, placaDeletando])
+      );
+    }
+
     setVeiculos((items) =>
       items.filter((item) => item.tx_placa !== placaDeletando)
     );
@@ -97,7 +127,9 @@ function Principal() {
         { pesquisa: pesquisa.trim() }
       );
 
-      setVeiculos(aplicarNomesSalvos(respostaBackend));
+      setVeiculos(
+        aplicarNomesSalvos(aplicarVeiculosDeletados(respostaBackend))
+      );
     } catch (error) {
       console.error("Erro ao buscar caminhões:", error);
       setErroBusca("Não foi possível buscar os caminhões. Tente novamente.");

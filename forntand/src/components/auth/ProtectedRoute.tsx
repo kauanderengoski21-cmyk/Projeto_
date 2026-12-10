@@ -25,6 +25,7 @@ function limparSessao() {
   sessionStorage.removeItem("token");
   sessionStorage.removeItem("email");
   sessionStorage.removeItem("codigo");
+  sessionStorage.removeItem("tipoConta");
 }
 
 function ProtectedRoute({ children }: ProtectedRouteProps) {

@@ -25,6 +25,18 @@ function Login() {
         sessionStorage.setItem("token", respostaDoServidor.token);
         sessionStorage.setItem("email", email);
         sessionStorage.setItem("codigo", String(respostaDoServidor.codigo));
+        sessionStorage.setItem(
+          "tipoConta",
+          respostaDoServidor.tipo ||
+            respostaDoServidor.perfil ||
+            respostaDoServidor.cargo ||
+            String(respostaDoServidor.codigo)
+        );
+        Object.keys(sessionStorage).forEach((chave) => {
+          if (chave.startsWith("veiculos-deletados:")) {
+            sessionStorage.removeItem(chave);
+          }
+        });
         toast.success("Login realizado com sucesso!");
         navigate("/principal", { replace: true });
       } catch (erro) {

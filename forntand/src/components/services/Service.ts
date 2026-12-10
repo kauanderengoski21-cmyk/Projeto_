@@ -35,6 +35,12 @@ function limparSessao() {
   sessionStorage.removeItem("token");
   sessionStorage.removeItem("email");
   sessionStorage.removeItem("codigo");
+  sessionStorage.removeItem("tipoConta");
+  Object.keys(sessionStorage).forEach((chave) => {
+    if (chave.startsWith("veiculos-deletados:")) {
+      sessionStorage.removeItem(chave);
+    }
+  });
 }
 
 async function handleResponse<T>(res: Response): Promise<T> {

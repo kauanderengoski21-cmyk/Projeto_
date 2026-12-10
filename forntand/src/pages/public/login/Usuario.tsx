@@ -5,12 +5,30 @@ function Usuario() {
   const navigate = useNavigate();
   const email = sessionStorage.getItem("email");
   const codigo = sessionStorage.getItem("codigo");
+  const tipoContaSalva = sessionStorage.getItem("tipoConta");
   const sessaoAtiva = Boolean(sessionStorage.getItem("token"));
+
+  function descricaoTipoConta() {
+    const tipo = tipoContaSalva?.trim().toLowerCase();
+
+    if (!tipo) return "Usuário";
+    if (tipo === "1" || tipo.includes("admin")) return "Administrador";
+    if (tipo === "2" || tipo.includes("motorista")) return "Motorista";
+    if (tipo.includes("usuario") || tipo.includes("usuário")) return "Usuário";
+
+    return tipoContaSalva?.charAt(0).toUpperCase() + (tipoContaSalva?.slice(1).toLowerCase() || "");
+  }
 
   function sairDaConta() {
     sessionStorage.removeItem("token");
     sessionStorage.removeItem("email");
     sessionStorage.removeItem("codigo");
+    sessionStorage.removeItem("tipoConta");
+    Object.keys(sessionStorage).forEach((chave) => {
+      if (chave.startsWith("veiculos-deletados:")) {
+        sessionStorage.removeItem(chave);
+      }
+    });
     navigate("/login", { replace: true });
   }
 
@@ -43,6 +61,10 @@ function Usuario() {
             <div>
               <dt>Código da conta</dt>
               <dd>{codigo || "Não disponível"}</dd>
+            </div>
+            <div>
+              <dt>Tipo da conta</dt>
+              <dd>{descricaoTipoConta()}</dd>
             </div>
             <div>
               <dt>Sessão</dt>
