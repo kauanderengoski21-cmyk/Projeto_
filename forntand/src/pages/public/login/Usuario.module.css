@@ -1,0 +1,185 @@
+.container {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #0a0a0a;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  color: #fff;
+}
+
+.barraNavegacao {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #121212;
+  border-bottom: 1px solid #262626;
+  padding: 15px 30px;
+}
+
+.logo {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.menuAbas {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.botaoInicio {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.botaoInicio {
+  border: 1px solid #fff;
+  color: #fff;
+  text-decoration: none;
+}
+
+.botaoInicio:hover {
+  color: #fff;
+  background-color: #1a1a1a;
+}
+
+.conteudoPrincipal {
+  flex: 1;
+  padding: 40px 20px;
+  display: grid;
+  place-items: center;
+}
+
+.cartao {
+  width: 100%;
+  max-width: 480px;
+  padding: 36px;
+  box-sizing: border-box;
+  border: 1px solid #333;
+  border-radius: 14px;
+  background-color: #1a1a1a;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background-color: #007bff;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.cartao h1,
+.descricao {
+  text-align: center;
+}
+
+.cartao h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+.descricao {
+  margin: 0 0 28px;
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.dados {
+  margin: 0;
+  border-top: 1px solid #333;
+}
+
+.dados div {
+  padding: 16px 0;
+  border-bottom: 1px solid #333;
+}
+
+.dados dt {
+  margin-bottom: 6px;
+  color: #aaa;
+  font-size: 13px;
+}
+
+.dados dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+
+.ativa {
+  color: #4ade80;
+}
+
+.inativa {
+  color: #f87171;
+}
+
+.acoes {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.acoes a,
+.acoes button {
+  min-height: 44px;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 10px 14px;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.botaoSair {
+  background-color: #007bff;
+  color: #fff;
+}
+
+.botaoSair:hover {
+  background-color: #0056b3;
+}
+
+@media (max-width: 420px) {
+  .barraNavegacao {
+    padding: 15px 20px;
+  }
+
+  .logo {
+    font-size: 14px;
+  }
+
+  .menuAbas {
+    gap: 4px;
+  }
+
+  .botaoInicio {
+    padding: 8px;
+    font-size: 12px;
+  }
+
+  .cartao {
+    padding: 28px 22px;
+  }
+
+  .acoes {
+    flex-direction: column;
+  }
+}

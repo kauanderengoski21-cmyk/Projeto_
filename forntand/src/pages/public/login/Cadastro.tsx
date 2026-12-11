@@ -2,23 +2,37 @@ import { useState } from "react";
 import style from "./Cadastro.module.css";
 import { toast } from "react-toastify";
 import { useNavigate, Link } from "react-router-dom";
+import { Service } from "../../../components/services/Service";
 
 function Cadastro() {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [cnpj, setCnpj] = useState("");
+  const [nome, setNome] = useState("");
+  const [mostrarInformacoes, setMostrarInformacoes] = useState(false);
+  const [cadastrando, setCadastrando] = useState(false);
 
-  function exibirDados() {
-    if (validarDados({ email, senha, cnpj })) {
+  async function exibirDados() {
+    if (!validarDados({ email, senha, cnpj, nome })) return;
+
+    setCadastrando(true);
+    try {
+      await Service.POST("login/cadastro", { email, senha, cnpj, nome });
       toast.success("Cadastro realizado com sucesso!");
-      console.log("Email:", email);
-      console.log("Senha:", senha);
-      console.log("CNPJ:", cnpj);
       setEmail("");
       setSenha("");
       setCnpj("");
+      setNome("");
       setTimeout(() => navigate("/login"), 2000);
+    } catch (erro) {
+      toast.error(
+        erro instanceof Error
+          ? `Erro ao cadastrar: ${erro.message}`
+          : "Erro ao cadastrar. Tente novamente."
+      );
+    } finally {
+      setCadastrando(false);
     }
   }
 
@@ -26,12 +40,14 @@ function Cadastro() {
     email,
     senha,
     cnpj,
+    nome,
   }: {
     email: string;
     senha: string;
     cnpj: string;
+    nome: string;
   }) {
-    if (!email.trim() || !senha.trim() || !cnpj.trim()) {
+    if (!email.trim() || !senha.trim() || !cnpj.trim() || !nome.trim()) {
       toast.error("Por favor, preencha todos os campos!");
       return false;
     }
@@ -91,10 +107,44 @@ function Cadastro() {
           required
         />
 
-        <button onClick={exibirDados}>Cadastrar</button>
+        <label htmlFor="nome">Nome</label>
+        <input
+          id="nome"
+          type="text"
+          placeholder="Digite seu nome"
+          value={nome}
+          onChange={(e) => setNome(e.target.value)}
+          required
+        />
+
+        <button onClick={exibirDados} disabled={cadastrando}>
+          {cadastrando ? "Cadastrando..." : "Cadastrar"}
+        </button>
+
+        <div
+          className={style.requisitosCadastro}
+          id="requisitos-cadastro"
+          hidden={!mostrarInformacoes}
+        >
+          <h2>O que você precisa para se cadastrar</h2>
+          <ul>
+            <li>Preencher todos os campos.</li>
+            <li>Informar um e-mail válido.</li>
+            <li>Criar uma senha com pelo menos 8 caracteres.</li>
+            <li>Informar um CNPJ com 14 dígitos.</li>
+          </ul>
+        </div>
 
         <div className={style.linksRodape}>
-          <a href="#">mais informações</a>
+          <button
+            type="button"
+            className={style.linkInformacoes}
+            aria-expanded={mostrarInformacoes}
+            aria-controls="requisitos-cadastro"
+            onClick={() => setMostrarInformacoes((mostrar) => !mostrar)}
+          >
+            {mostrarInformacoes ? "Ocultar informações" : "Mais informações"}
+          </button>
           <Link to="/login">voltar para o login</Link>
         </div>
       </div>

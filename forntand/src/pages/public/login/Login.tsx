@@ -3,7 +3,7 @@ import style from "./Login.module.css";
 import { useNavigate, Link } from "react-router-dom";
 import { toast } from "react-toastify";
 import { Service } from "../../../components/services/Service";
-
+import type { loginInterface } from "../../../interfaces/Login";
 
 function Login() {
   const navigate = useNavigate();
@@ -12,21 +12,40 @@ function Login() {
 
   async function fazerLogin() {
     if (validarDados({ email, password })) {
-      toast.success("Login realizado com sucesso!");
-      console.log("Email:", email);
-      navigate("/home");
-      
-      try{  
-    const  respostaDoServidor = await Service.GET("efetuarLogin", {
-        email: email,
-        senha: password,
-      });
+      try {
+        const parametrosParaEnviarBackend = {
+          email,
+          senha: password,
+        };
 
-      console.log (respostaDoServidor);
-    
-    } catch (erro) {
-      console.log (erro);
-    }
+        const respostaDoServidor: loginInterface = await Service.POST(
+          "login/login",
+          parametrosParaEnviarBackend
+        );
+        sessionStorage.setItem("token", respostaDoServidor.token);
+        sessionStorage.setItem("email", email);
+        sessionStorage.setItem("codigo", String(respostaDoServidor.codigo));
+        sessionStorage.setItem(
+          "tipoConta",
+          respostaDoServidor.tipo ||
+            respostaDoServidor.perfil ||
+            respostaDoServidor.cargo ||
+            String(respostaDoServidor.codigo)
+        );
+        Object.keys(sessionStorage).forEach((chave) => {
+          if (chave.startsWith("veiculos-deletados:")) {
+            sessionStorage.removeItem(chave);
+          }
+        });
+        toast.success("Login realizado com sucesso!");
+        navigate("/principal", { replace: true });
+      } catch (erro) {
+        toast.error(
+          erro instanceof Error
+            ? `Não foi possível fazer login: ${erro.message}`
+            : "Não foi possível fazer login. Tente novamente."
+        );
+      }
     }
   }
   function validarDados({
@@ -56,8 +75,6 @@ function Login() {
   }
 
   return (
-
-    
     <div className={style.conteiner}>
       <div className={style.acesso}>
         <h1>Login</h1>
@@ -89,10 +106,12 @@ function Login() {
           Acessar
         </button>
 
+        <p className={style.recuperacaoSenha}>
+          Não é possível redefinir a senha por esta tela. Entre em contato com
+          o administrador do sistema para recuperar o acesso.
+        </p>
+
         <div className={style.linksRodape}>
-          <a className={style.linkacc} href="https://earth3dmap.com/">
-            Esqueceu sua senha?
-          </a>
           <Link to="/cadastro">Cadastre-se</Link>
         </div>
       </div>
