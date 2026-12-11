@@ -2,23 +2,34 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  min-height: 100vh;
   background-color: #121212;
 }
 
 .acesso {
-  background: #1a1a1a;
-  padding: 30px;
-  border-radius: 8px;
-  width: 320px;
+  background-color: #1a1a1a;
+  width: 100%;
+  max-width: 400px;
+  border-radius: 15px;
   display: flex;
   flex-direction: column;
+  min-height: 450px;
+  padding: 40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  color: white;
 }
 
 .acesso h1 {
+  text-align: center;
   margin-bottom: 8px;
   font-size: 28px;
+}
+
+.acesso p {
   text-align: center;
+  color: #888;
+  margin-bottom: 24px;
+  font-size: 14px;
 }
 
 .acesso label {
@@ -28,39 +39,61 @@
   font-weight: 500;
 }
 
-.acesso p {
-  color: #888;
-  text-align: center;
-  margin-bottom: 24px;
-  font-size: 14px;
-}
-
 .input {
-  padding: 10px;
+  width: 100%;
+  padding: 12px;
   margin-bottom: 20px;
-  border: 1px solid #333;
   border-radius: 6px;
+  border: 1px solid #333;
   background-color: #252525;
+  color: white;
+  box-sizing: border-box;
+  outline: none;
 }
 
-.linkacc {
-  font-size: 13px;
-  color: #0066cc;
-  text-decoration: none;
-  margin-bottom: 20px;
-  text-align: right;
+.input:focus {
+  border-color: #007bff;
 }
 
 .button {
-  padding: 12px;
-  background-color: #0066cc;
+  padding: 14px;
+  margin-top: 10px;
+  background-color: #007bff;
   color: white;
   border: none;
-  border-radius: 4px;
-  cursor: pointer;
+  border-radius: 6px;
   font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
 }
 
 .button:hover {
-  background-color: #004499;
+  background-color: #0056b3;
+}
+
+.acesso a {
+  color: #007bff;
+  text-decoration: none;
+  font-size: 13px;
+  transition: color 0.2s;
+}
+
+.acesso a:hover {
+  color: #0056b3;
+  text-decoration: underline;
+}
+
+.acesso .recuperacaoSenha {
+  color: #888;
+  margin: 18px 0;
+  font-size: 13px;
+  text-align: center;
+}
+
+.linksRodape {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  width: 100%;
 }
